@@ -5,7 +5,12 @@ The implemented solution supports both of these methods. However, since both ESN
 This general implementation is called "State Machine" in the context of RCNet.
 
 ## State Machine conceptual view
-The aim of these pages is not to describe the principles of functioning theoretically, there are many available documents on the Internet that explain the issue in detail. The aim of these pages is to describe the use of the RCNet library. Still, I will allow a very brief conceptual introduction to the problem of the reservoir computing paradigm.
+The aim of these pages is not to describe the principles of the reservoir computing paradigm theoretically, there are many available documents on the Internet that explain the issue in detail. Primary aim of these pages is to describe the use of the RCNet library. Still, I will allow a very brief conceptual introduction to the reservoir computing concept to facilitate understanding of the purpose and implementation of the RCNet library.
+Reservoir computing makes it possible to use the recurrent network very efficiently to process time dependent data such as
+* Forecasting the development of time series
+* Classification (pattern recognition, etc.)
+
+Efficiency lies in the fact that weights in the recurrent network are randomly chosen at the beginning and remain fixed at all times, so it is not necessary to modify them during the learning process. Only the Readout layer is trained, most often very simply, by linear regression.
 
 ![State Machine conceptual view](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/StateMachine.jpg)
 
