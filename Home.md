@@ -26,19 +26,23 @@ Efficiency lies in the fact that the synapses and their weights in the recurrent
 * The reservoir is simply the data preprocessor
 * The reservoir typically contains hundreds (and sometimes thousands) of recurrently connected neurons
 * The influence of historical data on the current states of hidden neurons is weakening in time. Memory capacity of the reservoir depends on the number of hidden neurons, their interconnection density, their type and the processing parameters of the neurons
-* The rich reservoir dynamics allows to readout different output predictions (values) from the same predictors at the same time
+* The rich reservoir dynamics allows to readout different outputs (predicted values) from the same predictors at the same time
+* Different uses require different reservoir handling. There is a big difference between the continuous predictions of time series and classifications. For the time series, it is necessary to ensure that the states of the neurons are not affected by the initial state of the reservoir. This is solved by the fact that the first N samples are not sent to the readout layer. It is also necessary to keep the current neuron states in the reservoir for the next prediction when new input data (T + 1 time) is available. In the case of a classifier, it is different. Here is a complete input pattern that represents time-dependent data and a decision is expected. In this case, it is not necessary to keep the status of the reservoir from the previous decision. The reservoir starts for each pattern from the beginning. The entire pattern is processed by the reservoir and only the final state of the neurons is sent for processing.
 
-**Training steps:**
-1. Collect all known input and desired output data pairs
+**Training a State Machine:**
+1. Collect all known input and desired output data
 1. Normalize and standardize the data
-1. Transform the input data through a reservoir with recurrently connected neurons into a set of predictors
+1. Transform the input data through a reservoir into a set of predictors
 1. Train readout layer to be able to map the predictors to the desired outputs as best as possible
 
-**Usage steps:**
+**The use of a trained State Machine:**
 1. Get next known input data
 1. Normalize and standardize the data by the same way as during the training
-1. Transform the input data into predictors
-1. Let readout layer to compute output data (prediction)
+1. Transform the input data through a reservoir into the predictors
+1. Push predictors into the readout layer and let it to compute outputs (predictions)
+
+## For those who want to dive deeper
+
 
 ## For those who want to dive deeper
 * [http://www.scholarpedia.org/article/Echo_state_network](http://www.scholarpedia.org/article/Echo_state_network)
