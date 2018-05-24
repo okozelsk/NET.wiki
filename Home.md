@@ -24,10 +24,9 @@ Efficiency lies in the fact that the synapses and their weights in the recurrent
 
 **Hints:**
 * The reservoir is simply the data preprocessor
-* The reservoir typically contains hundreds and sometimes thousands of recurrently connected neurons
-* The influence of historical data on the current states of hidden neurons is weakening in time
+* The reservoir typically contains hundreds (and sometimes thousands) of recurrently connected neurons
+* The influence of historical data on the current states of hidden neurons is weakening in time. Memory capacity of the reservoir depends on the number of hidden neurons, their interconnection density, their type and the processing parameters of the neurons
 * The rich reservoir dynamics allows to readout different output predictions (values) from the same predictors at the same time
-
 
 **Training steps:**
 1. Collect all known input and desired output data pairs
