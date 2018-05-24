@@ -4,13 +4,13 @@ Two main reservoir computing methods are called Echo State Network (ESN) and Liq
 The implemented solution supports both of these methods. However, since ESN and LSM are based on very similar principles, RCNet brings the option to combine them at the same time. This approach, as I believe, opens up new interesting possibilities. This general implementation is called "**State Machine**" in the context of RCNet.
 
 ## State Machine conceptual view
-I have no ambition to describe here the principles of the reservoir computing paradigm theoretically, there are many available documents on the Internet that explain the issue in detail. Primary aim of these pages is to describe the use of the RCNet library. Still, I will allow a very brief introduction to the reservoir computing concept to facilitate understanding of RCNet library purpose.
+I have no ambition to describe here the principles of the reservoir computing paradigm theoretically, there are many available documents on the Internet that explain the issue in detail. Primary aim of these pages is to describe the use of the RCNet library and I want to keep things as simple as possible. Still, I will allow a very brief introduction to the reservoir computing concept to facilitate understanding of RCNet library purpose.
 
-Reservoir computing makes it possible to use the recurrent network very efficiently to process time dependent data such as
+Recurrent neural networks (RNNs) are very well suited for processing time-dependent data such as
 * Forecasting the development of time series
 * Classification (pattern recognition, etc.)
 
-Efficiency lies in the fact that the synapses and their weights in the recurrent network (called reservoir) are randomly chosen at the beginning and remain fixed (in contrast with traditional training methods for RNNs). Only the Readout layer is trained, most often very simply, by the linear regression.
+Reservoir computing makes it possible to use the benefits of the recurrent network very efficiently. Efficiency lies in the fact that the synapses and their weights in the recurrent network (called reservoir) are randomly chosen at the beginning and remain fixed (in contrast with traditional training methods for RNNs). Only the Readout layer is trained, most often very simply, by the linear regression.
 
 
 ![State Machine conceptual view](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/StateMachine.jpg)
@@ -41,10 +41,9 @@ Efficiency lies in the fact that the synapses and their weights in the recurrent
 1. Transform the input data through a reservoir into the predictors
 1. Push predictors into the readout layer and let it to compute outputs (predictions)
 
-## For those who want to dive deeper
 
 
-## For those who want to dive deeper
+## For those who want to dive deeper into the neuro-science
 * [http://www.scholarpedia.org/article/Echo_state_network](http://www.scholarpedia.org/article/Echo_state_network)
 * [http://neuronaldynamics.epfl.ch/online/index.html](http://neuronaldynamics.epfl.ch/online/index.html)
 
