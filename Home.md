@@ -11,18 +11,17 @@ Reservoir computing makes it possible to use the recurrent network very efficien
 * Forecasting the development of time series
 * Classification (pattern recognition, etc.)
 
-Efficiency lies in the fact that synapses and weights in the recurrent network (called reservoir) are randomly chosen at the beginning and remain fixed at all times, so it is not necessary to modify them during the learning process. Only the Readout layer is trained, most often very simply, by the linear regression.
+Efficiency lies in the fact that synapses and weights in the recurrent network (called reservoir) are randomly chosen at the beginning and remain fixed at all times, so it is not necessary to modify them during the learning process (in contrast with traditional training methods for RNNs). Only the Readout layer is trained, most often very simply, by the linear regression.
 
 
 ![State Machine conceptual view](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/StateMachine.jpg)
 
 **Figure explanation:**
 * The data flow direction is from left to right
-* The input data is inserted into the reservoir via special input neurons (yellow balls). The task of input neurons is to prepare incoming data (always considered as analog) into the desired form: analog or spike train. "Analog form" means just the same value as the incoming value (no magic). "Spike train" means input value converted into the series of time-varying pulses (spikes). Spike train will be explained later.
-* 
-* 
-* 
-* 
+* The input data is inserted into the reservoir via special input neurons (yellow balls). The task of input neuron is to prepare incoming data (always considered as analog) into the desired form: analog or spike train. "Analog form" means just the same value as the incoming value (no magic). "Spike train form" means input value converted into the series of time-varying pulses (spikes) representing input value. Spike train will be explained later
+* Recurrently connected hidden neurons (blue balls) do the nonlinear transformation and provides reservoir dynamics. Input signal of each hidden neuron consists of mixed (summed) output signals from connected hidden neurons and input neurons
+* At each time point, the historical and current input data are described by the current state of the hidden neurons. The states of hidden neurons are so-called predictors
+* Predictors are sent to be processed by the readout layer
 
 **Training steps:**
 1. Collect all known input and desired output data pairs
