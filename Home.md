@@ -1,8 +1,7 @@
 # Reservoir Computing for .NET (RCNet)
 The aim of the project is to make the [reservoir computing](https://en.wikipedia.org/wiki/Reservoir_computing) methods  easy to use and available for .net platform without dependency on external heterogeneous libraries.
 Two main reservoir computing methods are called Echo State Network (ESN) and Liquid State Machine (LSM).
-The implemented solution supports both of these methods. However, since both ESN and LSM are based on very similar principles, it is also possible to combine them. It is possible to connect analog and spiking neurons within one reservoir. It is also possible to define separate analog and spiking reservoirs and then use them at the same time. This approach, as I believe, opens up new interesting possibilities.
-This general implementation is called "State Machine" in the context of RCNet.
+The implemented solution supports both of these methods. However, since ESN and LSM are based on very similar principles, RCNet brings the option to combine them at the same time. This approach, as I believe, opens up new interesting possibilities. This general implementation is called "**State Machine**" in the context of RCNet.
 
 ## State Machine conceptual view
 I have no ambition to describe here the principles of the reservoir computing paradigm theoretically, there are many available documents on the Internet that explain the issue in detail. Primary aim of these pages is to describe the use of the RCNet library. Still, I will allow a very brief introduction to the reservoir computing concept to facilitate understanding of RCNet library purpose.
@@ -24,6 +23,7 @@ Efficiency lies in the fact that the synapses and their weights in the recurrent
 * Predictors are sent to be processed by the readout layer
 
 **Hints:**
+* The reservoir is simply the data preprocessor
 * The reservoir typically contains hundreds and sometimes thousands of recurrently connected neurons
 * The influence of historical data on the current states of hidden neurons is weakening in time
 * The rich reservoir dynamics allows to readout different output predictions (values) from the same predictors at the same time
