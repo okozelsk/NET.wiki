@@ -40,3 +40,9 @@ Efficiency lies in the fact that the synapses and their weights in the recurrent
 1. Transform the input data into predictors
 1. Let readout layer to compute output data (prediction)
 
+## For those who want to dive deeper to theory
+* [http://www.scholarpedia.org/article/Echo_state_network](http://www.scholarpedia.org/article/Echo_state_network)
+* [http://neuronaldynamics.epfl.ch/online/index.html](http://neuronaldynamics.epfl.ch/online/index.html)
+
+
+
