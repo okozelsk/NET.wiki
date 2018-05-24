@@ -6,3 +6,24 @@ This general implementation is called "State Machine" in the context of RCNet.
 
 ## State Machine conceptual view
 ![State Machine conceptual view](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/StateMachine.jpg)
+
+### Figure explanation:
+* The data flow direction is from left to right
+* The input data is inserted into the reservoir via special input neurons (yellow balls). The task of input neurons is to prepare input data into the desired form (analog data or spike train)
+* 
+* 
+* 
+* 
+
+### Training steps:
+1. Collect all known input and desired output data pairs
+1. Normalize and standardize the data
+1. Transform the input data through a reservoir with recurrently connected neurons into a set of predictors
+1. Train readout layer to be able to map the predictors to the desired outputs as best as possible
+
+### Usage steps:
+1. Get next known input data
+1. Normalize and standardize the data by the same way as during the training
+1. Transform the input data into predictors
+1. Let readout layer to compute output data (prediction)
+
