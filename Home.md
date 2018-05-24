@@ -6,17 +6,19 @@ This general implementation is called "State Machine" in the context of RCNet.
 
 ## State Machine conceptual view
 I have no ambition to describe here the principles of the reservoir computing paradigm theoretically, there are many available documents on the Internet that explain the issue in detail. Primary aim of these pages is to describe the use of the RCNet library. Still, I will allow a very brief conceptual introduction to the reservoir computing concept to facilitate understanding of the purpose and implementation of the RCNet library.
+
 Reservoir computing makes it possible to use the recurrent network very efficiently to process time dependent data such as
 * Forecasting the development of time series
 * Classification (pattern recognition, etc.)
 
-Efficiency lies in the fact that weights in the recurrent network are randomly chosen at the beginning and remain fixed at all times, so it is not necessary to modify them during the learning process. Only the Readout layer is trained, most often very simply, by linear regression.
+Efficiency lies in the fact that synapses and weights in the recurrent network (called reservoir) are randomly chosen at the beginning and remain fixed at all times, so it is not necessary to modify them during the learning process. Only the Readout layer is trained, most often very simply, by the linear regression.
+
 
 ![State Machine conceptual view](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/StateMachine.jpg)
 
 **Figure explanation:**
 * The data flow direction is from left to right
-* The input data is inserted into the reservoir via special input neurons (yellow balls). The task of input neurons is to prepare input data into the desired form (analog data or spike train)
+* The input data is inserted into the reservoir via special input neurons (yellow balls). The task of input neurons is to prepare incoming data (always considered as analog) into the desired form: analog or spike train. "Analog form" means just the same value as the incoming value (no magic). "Spike train" means input value converted into the series of time-varying pulses (spikes). Spike train will be explained later.
 * 
 * 
 * 
