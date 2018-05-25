@@ -35,7 +35,7 @@ In the case of a classifier, it is different. Here is an input pattern (sequence
 1. Collect all known input and desired output data
 1. Normalize and standardize the data
 1. Transform the input data through a reservoir into a set of predictors
-1. Train readout layer to be able to map the predictors to the desired outputs as best as possible
+1. Train readout layer to be able to map the predictors to the desired outputs
 
 **The use of a trained State Machine:**
 1. Get next known input data
