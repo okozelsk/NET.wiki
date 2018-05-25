@@ -31,7 +31,7 @@ Reservoir computing makes it possible to use the benefits of the recurrent netwo
 * Different uses require different reservoir handling. There is a big difference between the continuous predictions of time series and classifications. For the time series, it is necessary to ensure that the states of the neurons are not affected by the initial state of the reservoir. This is solved by the fact that the first N reservoir states are not sent as the predictors to the readout layer (aka Reservoir boot sequence). It is also necessary to keep the current neuron states for the next prediction when new input data (T + 1 time) is available.
 In the case of a classifier, it is different. Here is an input pattern (sequence) that represents time-dependent data and a decision is expected. In this case, it is the mistake to keep states of the reservoir neurons from the previous pattern/decisions. The reservoir starts for each pattern from the beginning. The entire pattern is processed by the reservoir and only the final state of the neurons is sent as the predictors to be processed on readout layer
 
-**Simplified training steps of a State Machine:**
+**Simplified training scenario of a State Machine:**
 1. Collect all known input and desired output data
 1. Normalize and standardize the data
 1. Transform the input data through a reservoir into a set of predictors
