@@ -1,1 +1,1 @@
-Please send questions and comments to the oldrich.kozelsky@email.cz mailbox
+For questions, suggestions or constructive comments, please use the email address oldrich.kozelsky@email.cz
