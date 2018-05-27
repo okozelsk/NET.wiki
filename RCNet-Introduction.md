@@ -7,3 +7,5 @@
 * **Serializability**. All the components used by StateMachine are serializable
 * **Parallel processing**. Where appropriate, parallel processing is implemented to achieve better performance 
 
+# State Machine component view
+![State Machine component view](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/StateMachineComponents.jpg)
