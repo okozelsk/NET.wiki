@@ -9,3 +9,6 @@
 
 # State Machine component view
 ![State Machine component view](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/StateMachineComponents.jpg)
+
+The diagram shows the major interoperable components that together provide StateMachine functionality.
+The FeedForwardNetwork and ParallelPerceptron components are completely general implementations, without any relationship to the Reservoir Computing paradigm, and can be used completely independently (for example, for tasks where time-dependent historical data need not be taken into account, it is useful to use FeedForwardNetwork instead of StateMachine).
