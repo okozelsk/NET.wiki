@@ -1,0 +1,1 @@
+Please send questions and comments to the oldrich.kozelsky@email.cz mailbox
