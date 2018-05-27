@@ -5,4 +5,5 @@
 * **Component design**. Wherever possible, the solution is decomposed into generic, reusable components
 * **Xml parameterization**. Each component that is a part of the StateMachine parameterization implements a separate class with initialization parameters having xml constructor and defines the initialization xml element type in RCNetTypes.xsd. The instance of the initialization xml element is always validated by initialization parameters class against the definition before is used. Component must implement public constructor accepting initialization parameters class. 
 * **Serializability**. All the components used by StateMachine are serializable
+* **Parallel processing**. To achieve better performance, parallel processing is implemented wherever it is feasible 
 
