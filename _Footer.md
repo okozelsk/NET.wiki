@@ -1,2 +1,2 @@
-Use the pages sidebar to browse wiki documentation.
-For questions, suggestions or constructive comments, please use the email address oldrich.kozelsky@email.cz
+Use the pages sidebar to browse this wiki documentation.
+Questions, ideas and suggestions for improvements, usage experiences, bug alerts, constructive comments are welcome. Use my email address oldrich.kozelsky@email.cz
