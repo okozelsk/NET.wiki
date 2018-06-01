@@ -19,7 +19,7 @@ Reservoir computing makes it possible to use the benefits of the recurrent netwo
 * The data flow direction is from left to right
 * The input data is inserted into the reservoir via special input neurons (yellow balls). The task of input neuron is to prepare incoming data (always considered as analog) into the desired form: analog or spike train. "Analog form" means just the same value as the incoming value (no magic). "Spike train form" means input value converted into the series of time-varying pulses (spikes) representing input value. Spike train will be explained later
 * Recurrently connected hidden neurons (blue balls) do the nonlinear transformation and provides reservoir dynamics. Input signal of each hidden neuron consists of summed weighted output signals from connected hidden neurons and input neurons. This can be a little confusing. Everyone probably thinks of the order in which the hidden neurons count their signals? The answer is simple. It does not matter. The signal that provides the neuron to the other neurons corresponds to the state at the last completed recomputation of the entire reservoir (T - 1).
-* At each time point, the historical and current input data are described by the current state of the reservoir neurons. The states of reservoir neurons are so-called predictors
+* At each time point, the historical and current input data are described by the current state of the reservoir neurons. The states of reservoir neurons are so-called predictors (In fact, the relationship of the current state of the neuron to the predictor is a little more complicated and will be explained later)
 * Predictors are sent to be processed by the readout layer
 
 **Hints:**
