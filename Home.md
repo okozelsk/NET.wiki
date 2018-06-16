@@ -49,4 +49,4 @@ The so-called supervised training is used and each output field is trained separ
 
 
 
-# [Next page \>\>\>](https://github.com/okozelsk/NET/wiki/1.-Implementation-principles)
+**_[\-\-\> Next page](https://github.com/okozelsk/NET/wiki/1.-Implementation-principles)_**
