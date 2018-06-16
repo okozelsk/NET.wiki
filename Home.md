@@ -47,3 +47,6 @@ In the case of a classifier, it is different. Here is an input pattern (sequence
 The readout layer task is to map predictors from the reservoir to the values of one or more network output fields.
 The so-called supervised training is used and each output field is trained separately. The most commonly used technique is [linear regression](https://en.wikipedia.org/wiki/Linear_regression) where weights (linear coefficients) are searched that best directly map the predictors to the corresponding desired output field values.
 
+
+
+# [Next page \>\>\>](https://github.com/okozelsk/NET/wiki/1.-Implementation-principles)
