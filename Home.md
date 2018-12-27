@@ -43,7 +43,7 @@ In the case of a classifier, it is different. Here is an input pattern (sequence
 1. Push predictors into the readout layer and let it to compute outputs (predictions)
 
 
-### Neuron and its Activation Function
+### Hidden neuron and its Activation function
 In general, neuron is a small computing unit that processes the input signal (stimulation) and produces an output signal. The way neuron processes the input signal to output signal defines its so-called Activation Function. The neuron can be simply understood as the envelope of its activation function, where the neuron provides the necessary interface and the activation function performs the core calculations. Activation functions (and therefore also neurons) are distinguished into two types: Analog and Spiking.
 For a better insight into the activation functions, look at the [wiki pages](https://en.wikipedia.org/wiki/Activation_function).
 
@@ -61,6 +61,9 @@ The following figure illustrates the progress of membrane potential under consta
 ![Image from Neuronaldynamics-exercises](http://neuronaldynamics-exercises.readthedocs.io/en/latest/_images/AdaptiveExponential_Init_burst.png)
 
 Note that the membrane potential (blue line) is not an output signal. The output signal consists of nine short constant pulses (spikes) at time points where membrane potential exceeds the firing threshold -40 mV. So the output is a zero signal and only at firing times the signal has a value of 1.
+
+### Input neuron
+Input neuron has associated no activation function and is very simple. Its purpose is only to mediate external input and facilitate its delivery into the reservoir's hidden neurons through synapses.
 
 
 ### Readout layer
