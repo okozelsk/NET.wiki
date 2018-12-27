@@ -65,6 +65,11 @@ Note that the membrane potential (blue line) is not an output signal. The output
 ### Input neuron
 Input neuron has associated no activation function and is very simple. Its purpose is only to mediate external input and facilitate its delivery into the reservoir's hidden neurons through synapses.
 
+### Synapse
+#### Static synapse
+#### Dynamic synapse
+
+
 
 ### Readout layer
 The readout layer task is to map predictors from the reservoir to the values of one or more network output fields.
