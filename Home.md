@@ -16,16 +16,15 @@ Reservoir computing makes it possible to use the benefits of the recurrent netwo
 ![Reservoir Computing conceptual view](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/ReservoirComputing.jpg)
 
 **Figure explanation:**
-* The data flow direction is from left to right
-* The input data is inserted into the reservoir via special input neurons (yellow balls). The task of input neuron is to prepare incoming data (always considered as analog) into the desired form: analog or spike train. "Analog form" means just the same value as the incoming value (no magic). "Spike train form" means input value converted into the series of time-varying pulses (spikes) representing input value. Spike train will be explained later
-* Recurrently connected hidden neurons (blue balls) do the nonlinear transformation and provides reservoir dynamics. Input signal of each hidden neuron consists of summed weighted output signals from connected hidden neurons and input neurons. This can be a little confusing. Everyone probably thinks of the order in which the hidden neurons count their signals? The answer is simple. It does not matter. The signal that provides the neuron to the other neurons corresponds to the state at the last completed recomputation of the entire reservoir (T - 1).
-* At each time point, the historical and current input data are described by the current state of the reservoir neurons. The states of reservoir neurons are so-called predictors (In fact, the relationship of the current state of the neuron to the predictor is a little more complicated and will be explained later)
+* The input data is inserted into the reservoir via special input neurons (yellow balls). The task of input neuron is only to mediate external input and facilitate its delivery into the reservoir through synapses.
+* Recurrently connected hidden neurons (blue balls) do the nonlinear transformation and provides reservoir dynamics. Input signal of each hidden neuron consists of summed weighted output signals from connected hidden neurons and input neurons. This can be a little confusing. Everyone probably thinks of the order in which the hidden neurons count their signals? The answer is simple. It does not matter. The signal that provides the neuron to other neurons corresponds to the state at the last completed recomputation of the entire reservoir (T - 1).
+* At each time point, the historical and current input data are described by the current state of the reservoir neurons. The states of reservoir neurons are so-called predictors (In fact, the relationship of the current state of the neuron to the predictor is a bit more complicated and it will be explained later in detail)
 * Predictors are sent to be processed by the readout layer
 
 **Hints:**
 * The reservoir is simply the data preprocessor
 * The reservoir typically contains hundreds (and sometimes thousands) of recurrently connected neurons
-* The influence of historical data on the current states of hidden neurons is weakening in time. Memory capacity of the reservoir depends on the number of hidden neurons, their interconnection density, their type and the processing parameters of the neurons
+* The influence of historical data on the current states of hidden neurons is weakening in time. The memory capacity of the reservoir depends on several aspects, such as the number of hidden neurons, the type and setting of hidden neurons, the density of the interconnection and the type of used synapses
 * The weights of the synapses play an important role. It is necessary to ensure that the input signal will pass through the reservoir and pass through it without the neurons being oversaturated.
 * The rich reservoir dynamics allows to train readout layer to map the same predictors to the different outputs (predictions) at the same time
 * Different uses require different reservoir handling. There is a big difference between the continuous predictions of time series and classifications. For the time series, it is necessary to ensure that the states of the neurons are not affected by the initial state of the reservoir. This is solved by the fact that the first N reservoir states are not sent as the predictors to the readout layer (aka Reservoir boot phase). It is also necessary to keep the current neuron states for the next prediction when new input data (T + 1 time) is available.
@@ -34,13 +33,13 @@ In the case of a classifier, it is different. Here is an input pattern (sequence
 **Simplified training scenario:**
 1. Collect all known input and desired output data
 1. Normalize and standardize the data
-1. Transform the collection of input data into a collection of predictors
+1. Through reservoir, transform the collection of input data into a collection of predictors
 1. Train readout layer to be able to map the predictors to the desired outputs
 
 **The use of a trained network:**
 1. Get next known input data
 1. Normalize and standardize the data by the same way as during the training
-1. Transform the input data through a reservoir into the predictors
+1. Through reservoir, transform the input data into the predictors
 1. Push predictors into the readout layer and let it to compute outputs (predictions)
 
 ### Readout layer
