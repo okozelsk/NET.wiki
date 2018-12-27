@@ -44,16 +44,14 @@ In the case of a classifier, it is different. Here is an input pattern (sequence
 
 
 ### Neuron and its Activation Function
-In general, neuron is a small computing unit that processes the input signal (stimulation) and produces an output signal. The way neuron processes the input signal determines its so-called Activation Function. The neuron can be simply understood as the envelope of its activation function, where the neuron provides the necessary interface and the activation function performs the core calculations based on the input. Activation functions are distinguished into two types: Analog and Spiking.
+In general, neuron is a small computing unit that processes the input signal (stimulation) and produces an output signal. The way neuron processes the input signal to output signal defines its so-called Activation Function. The neuron can be simply understood as the envelope of its activation function, where the neuron provides the necessary interface and the activation function performs the core calculations. Activation functions (and therefore also neurons) are distinguished into two types: Analog and Spiking.
 For a better insight into the activation functions, look at the [wiki pages](https://en.wikipedia.org/wiki/Activation_function).
 
 #### Analog activation function
-It is always stateless, which means that the output value does not depend on the previous inputs. The final calculation is done in a single step and it is based only on the current input. The output value is a number within the range defined by the particular activation function.<br/>
+Analog activation function is always stateless, which means that the output value (signal) does not depend on the previous inputs but only on current input at time T and particular transformation equation (usually non-linear).<br/>
 A typical example of the analog activation function is _TanH_ (hyperbolic tangent), which non-linearly transforms the input value to the output in the range (-1, 1)
 
 ![TanH image](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/TanH.jpg)
-
-In general. There is no delay. There is clear deterministic relation between the input and output, driven by given equation. The result of the calculation is sent to connected neurons as the signal. The input signal is modulated to output signal 1:1 (therefore called analog).
 
 #### Spiking activation function
 Spiking activation function attempts to simulate the behavior of a biological neuron that accumulates (integrates) input stimuli on its membrane potential and when the critical threshold is exceeded, fires a short pulse (spike), returns the membrane to its initial state and the cycle starts from the beginning. In other words, the function implements one of the so-called Integrate and Fire neuron models. For a better insight into the biological neuron models, look at the [wiki pages](https://en.wikipedia.org/wiki/Biological_neuron_model).<br/>
