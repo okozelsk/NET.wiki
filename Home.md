@@ -48,7 +48,7 @@ In general, neuron is a small computing unit that processes the input signal (st
 For a better insight into the activation functions, look at the [wiki pages](https://en.wikipedia.org/wiki/Activation_function).
 
 #### Analog activation function
-Analog activation function is always stateless, which means that the output value (signal) does not depend on the previous inputs but only on current input at time T and particular transformation equation (usually non-linear).<br/>
+Analog activation function has no similarity to behavior of the biological neuron. It is always stateless, which means that the output value (signal) does not depend on the previous inputs but only on current input at the time T and particular transformation equation (usually non-linear).<br/>
 A typical example of the analog activation function is _TanH_ (hyperbolic tangent), which non-linearly transforms the input value to the output in the range (-1, 1)
 
 ![TanH image](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/TanH.jpg)
