@@ -15,13 +15,13 @@ Reservoir computing makes it possible to use the benefits of the recurrent netwo
 
 ![Reservoir Computing conceptual view](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/ReservoirComputing.jpg)
 
-**Figure explanation:**
+### Figure explanation
 * The input data is inserted into the reservoir via special input neurons (yellow balls). The task of input neuron is only to mediate external input and facilitate its delivery into the reservoir through synapses.
 * Recurrently connected hidden neurons (blue balls) do the nonlinear transformation and provides reservoir dynamics. Input signal of each hidden neuron consists of summed weighted output signals from connected hidden neurons and input neurons. This can be a little confusing. Everyone probably thinks of the order in which the hidden neurons count their signals? The answer is simple. It does not matter. The signal that provides the neuron to other neurons corresponds to the state at the last completed recomputation of the entire reservoir (T - 1).
 * At each time point, the historical and current input data are described by the current state of the reservoir neurons. The states of reservoir neurons are so-called predictors (In fact, the relationship of the current state of the neuron to the predictor is a bit more complicated and it will be explained later in detail)
 * Predictors are sent to be processed by the readout layer
 
-**Hints:**
+### Hints
 * The reservoir is simply the data preprocessor
 * The reservoir typically contains hundreds (and sometimes thousands) of recurrently connected neurons
 * The influence of historical data on the current states of hidden neurons is weakening in time. The memory capacity of the reservoir depends on several aspects, such as the number of hidden neurons, the type and setting of hidden neurons, the density of the interconnection and the type of used synapses
@@ -44,11 +44,8 @@ In the case of a classifier, it is different. Here is an input pattern (sequence
 
 
 ### Neuron and its Activation Function
-In general, neuron is a small computing unit that processes the input signal (stimulation) and produces an output signal. The way neuron processes the input signal determines its so-called Activation Function. The neuron can be simply understood as the envelope of its activation function, where the neuron provides the necessary interface and the activation function performs the core calculations.
-
-### Activation function
-The activation function defines (calculates) the output of the neuron depending on the input. With one exception, all the activation functions implemented in RCNet are nonlinear and are distinguished into two types: Analog and Spiking.
-For a better insight into the activation functions, look at the [wiki pages](https://en.wikipedia.org/wiki/Activation_function). 
+In general, neuron is a small computing unit that processes the input signal (stimulation) and produces an output signal. The way neuron processes the input signal determines its so-called Activation Function. The neuron can be simply understood as the envelope of its activation function, where the neuron provides the necessary interface and the activation function performs the core calculations based on the input. Activation functions are distinguished into two types: Analog and Spiking.
+For a better insight into the activation functions, look at the [wiki pages](https://en.wikipedia.org/wiki/Activation_function).
 
 #### Analog activation function
 It is always stateless, which means that the output value does not depend on the previous inputs. The final calculation is done in a single step and it is based only on the current input. The output value is a number within the range defined by the particular activation function.<br/>
@@ -66,8 +63,6 @@ The following figure illustrates the progress of membrane potential under consta
 ![Image from Neuronaldynamics-exercises](http://neuronaldynamics-exercises.readthedocs.io/en/latest/_images/AdaptiveExponential_Init_burst.png)
 
 Note that the membrane potential (blue line) is not an output signal. The output signal consists of nine short constant pulses (spikes) at time points where membrane potential exceeds the firing threshold -40 mV. So the output is a zero signal and only at firing times the signal has a value of 1.
-
-
 
 
 ### Readout layer
