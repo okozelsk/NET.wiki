@@ -42,6 +42,34 @@ In the case of a classifier, it is different. Here is an input pattern (sequence
 1. Through reservoir, transform the input data into the predictors
 1. Push predictors into the readout layer and let it to compute outputs (predictions)
 
+
+### Neuron and its Activation Function
+In general, neuron is a small computing unit that processes the input signal (stimulation) and produces an output signal. The way neuron processes the input signal determines its so-called Activation Function. The neuron can be simply understood as the envelope of its activation function, where the neuron provides the necessary interface and the activation function performs the core calculations.
+
+### Activation function
+The activation function defines (calculates) the output of the neuron depending on the input. With one exception, all the activation functions implemented in RCNet are nonlinear and are distinguished into two types: Analog and Spiking.
+For a better insight into the activation functions, look at the [wiki pages](https://en.wikipedia.org/wiki/Activation_function). 
+
+#### Analog activation function
+It is always stateless, which means that the output value does not depend on the previous inputs. The final calculation is done in a single step and it is based only on the current input. The output value is a number within the range defined by the particular activation function.<br/>
+A typical example of the analog activation function is _TanH_ (hyperbolic tangent), which non-linearly transforms the input value to the output in the range (-1, 1)
+
+![TanH image](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/TanH.jpg)
+
+In general. There is no delay. There is clear deterministic relation between the input and output, driven by given equation. The result of the calculation is sent to connected neurons as the signal. The input signal is modulated to output signal 1:1 (therefore called analog).
+
+#### Spiking activation function
+Spiking activation function attempts to simulate the behavior of a biological neuron that accumulates (integrates) input stimuli on its membrane potential and when the critical threshold is exceeded, fires a short pulse (spike), returns the membrane to its initial state and the cycle starts from the beginning. In other words, the function implements one of the so-called Integrate and Fire neuron models. For a better insight into the biological neuron models, look at the [wiki pages](https://en.wikipedia.org/wiki/Biological_neuron_model).<br/>
+It is obvious that spiking activation function is time-dependent and must remember its previous state.
+The following figure illustrates the progress of membrane potential under constant stimulation. The figure is from the great online book [Neuronal Dynamics](http://neuronaldynamics.epfl.ch/online/index.html) and shows the behavior of the "Adaptive Exponential Integrate and Fire" model (class _AdExpIF_ in RCNet).
+
+![Image from Neuronaldynamics-exercises](http://neuronaldynamics-exercises.readthedocs.io/en/latest/_images/AdaptiveExponential_Init_burst.png)
+
+Note that the membrane potential (blue line) is not an output signal. The output signal consists of nine short constant pulses (spikes) at time points where membrane potential exceeds the firing threshold -40 mV. So the output is a zero signal and only at firing times the signal has a value of 1.
+
+
+
+
 ### Readout layer
 The readout layer task is to map predictors from the reservoir to the values of one or more network output fields.
 The so-called supervised training is used and each output field is trained separately. The most commonly used technique is [linear regression](https://en.wikipedia.org/wiki/Linear_regression) where weights (linear coefficients) are searched that best directly map the predictors to the corresponding desired output field values.
