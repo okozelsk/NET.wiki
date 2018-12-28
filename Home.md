@@ -10,6 +10,13 @@ Recurrent neural networks (RNNs) are very well suited for processing time-depend
 * Forecasting the development of time series
 * Classification (pattern recognition, etc.)
 
+Examples:
+* Forecast the future development of a time series (such as a share price)
+* Based on EEG readout, recognize the coming epileptic seizure
+* Recognize the speaker's emotion by voice intonation
+* What is the probability that the driver of the second car will turn into my lane at the next moment?
+* etc.
+
 Reservoir computing makes it possible to use the benefits of the recurrent network very efficiently. Efficiency lies in the fact that the synapses and their weights in the recurrent network (called reservoir) are randomly chosen at the beginning and remain fixed (in contrast with traditional training methods for RNNs). Only the Readout layer is trained, most often very simply, by the linear regression.
 
 
