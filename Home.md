@@ -44,39 +44,30 @@ Note that the membrane potential (blue line) is not an output signal. The output
 Input neuron has associated no activation function and is very simple. Its purpose is only to mediate external input and facilitate its delivery into the reservoir's hidden neurons through synapses.
 
 ### Synapse
-Synapse is simply the interconnection of two neurons, ensuring unidirectional signal transmission from source nouron to target neuron. Each synapse transmits the signal weighted. If the signal is weighted by a constant weight, we are talking about a static synapse. If the weight changes over time, we are talking about a dynamic synapse.
-
-#### Static synapse
-
-
-#### Dynamic synapse
-
+Synapse is simply the interconnection of two neurons, ensuring unidirectional signal transmission from source nouron to target neuron. Each synapse transmits the signal weighted. If the signal is weighted by a constant weight, we are talking about a static synapse. If the weight changes over the time, we are talking about a dynamic synapse. Synapse can also delay the signal (usually the signal delay is proportional to the length of the synapse).
 
 
 ### Readout layer
-The readout layer task is to map predictors from the reservoir to the values of one or more network output fields.
+Readout layer maps predictors from the reservoir to the values of one or more output fields.
 The so-called supervised training is used and each output field is trained separately. The most commonly used technique is [linear regression](https://en.wikipedia.org/wiki/Linear_regression) where weights (linear coefficients) are searched that best directly map the predictors to the corresponding desired output field values.
 
-### Summary
-* The reservoir is simply the data preprocessor
-* The reservoir typically contains hundreds (and sometimes thousands) of recurrently connected neurons
-* The influence of historical input data on the current states of hidden neurons is weakening in time. The memory capacity of the reservoir depends on several aspects, such as the number of hidden neurons, the type and setting of hidden neurons, the density of the interconnection and the type of used synapses
-* The weights of the synapses play an important role. It is necessary to ensure that the input signal will pass through the reservoir and pass through it without the neurons being oversaturated.
-* The rich reservoir dynamics allows to train readout layer to map the same predictors to the different outputs (predictions) at the same time
-* Different uses require different reservoir handling. There is a big difference between the continuous predictions of time series and classifications. For the time series, it is necessary to ensure that the states of the neurons are not affected by the initial state of the reservoir. This is solved by the fact that the first N reservoir states are not sent as the predictors to the readout layer (aka Reservoir boot phase). It is also necessary to keep the current neuron states for the next prediction when new input data (T + 1 time) is available.
-In the case of a classifier, it is different. Here is an input pattern (sequence) that represents time-dependent data and a decision is expected. In this case, it is the mistake to keep states of the reservoir neurons from the previous pattern/decisions. The reservoir starts for each pattern from the beginning. The entire pattern is processed by the reservoir and only the final state of the neurons is sent as the predictors to be processed on readout layer
+### Summary notes
+* Reservoir is simply the data preprocessor and typically contains hundreds (and sometimes thousands) of recurrently synaptically connected hidden neurons.
+* The influence of historical input data on the current states of hidden neurons is weakening in time. The memory capacity of the reservoir depends on several aspects, such as the number of hidden neurons, the type and settings of hidden neurons, the density of the interconnection and the type of used synapses
+* Synapses play an important role. It is necessary to ensure that the input signal will pass through the reservoir without the neurons being oversaturated.
+* The rich reservoir dynamics allows to train readout layer to map the same predictors to the different outputs (predictions) at the same time. The most commonly used training method is linear regression
 
 **Simplified training scenario:**
 1. Collect all known input and desired output data
 1. Normalize and standardize the data
 1. Through reservoir, transform the collection of input data into a collection of predictors
-1. Train readout layer to be able to map the predictors to the desired outputs
+1. Train readout layer to be able to map the predictors to the desired output data
 
 **The use of a trained network:**
 1. Get next known input data
 1. Normalize and standardize the data by the same way as during the training
 1. Through reservoir, transform the input data into the predictors
-1. Push predictors into the readout layer and let it to compute outputs (predictions)
+1. Push predictors into the readout layer and let it to compute output data
 
 
 
