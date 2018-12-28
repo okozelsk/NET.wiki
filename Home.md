@@ -11,7 +11,7 @@ Recurrent neural networks (RNNs) are very well suited for processing time-depend
 * Classification (pattern recognition, etc.)
 
 Examples:
-* Forecast the future development of a time series (such as a share price)
+* Forecast the future development of a share price
 * Based on EEG readout, recognize the coming epileptic seizure
 * Recognize the speaker's emotion by voice intonation
 * What is the probability that the driver of the second car will turn into my lane at the next moment?
