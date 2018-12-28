@@ -21,28 +21,6 @@ Reservoir computing makes it possible to use the benefits of the recurrent netwo
 * At each time point, after the reservoir recomputation, the historical and current input data are described by the current state of the reservoir neurons. The states of reservoir neurons are so-called predictors.
 * Predictors are periodically collected (mostly after each computation cycle) and sent to the readout layer
 
-### Hints
-* The reservoir is simply the data preprocessor
-* The reservoir typically contains hundreds (and sometimes thousands) of recurrently connected neurons
-* The influence of historical input data on the current states of hidden neurons is weakening in time. The memory capacity of the reservoir depends on several aspects, such as the number of hidden neurons, the type and setting of hidden neurons, the density of the interconnection and the type of used synapses
-* The weights of the synapses play an important role. It is necessary to ensure that the input signal will pass through the reservoir and pass through it without the neurons being oversaturated.
-* The rich reservoir dynamics allows to train readout layer to map the same predictors to the different outputs (predictions) at the same time
-* Different uses require different reservoir handling. There is a big difference between the continuous predictions of time series and classifications. For the time series, it is necessary to ensure that the states of the neurons are not affected by the initial state of the reservoir. This is solved by the fact that the first N reservoir states are not sent as the predictors to the readout layer (aka Reservoir boot phase). It is also necessary to keep the current neuron states for the next prediction when new input data (T + 1 time) is available.
-In the case of a classifier, it is different. Here is an input pattern (sequence) that represents time-dependent data and a decision is expected. In this case, it is the mistake to keep states of the reservoir neurons from the previous pattern/decisions. The reservoir starts for each pattern from the beginning. The entire pattern is processed by the reservoir and only the final state of the neurons is sent as the predictors to be processed on readout layer
-
-**Simplified training scenario:**
-1. Collect all known input and desired output data
-1. Normalize and standardize the data
-1. Through reservoir, transform the collection of input data into a collection of predictors
-1. Train readout layer to be able to map the predictors to the desired outputs
-
-**The use of a trained network:**
-1. Get next known input data
-1. Normalize and standardize the data by the same way as during the training
-1. Through reservoir, transform the input data into the predictors
-1. Push predictors into the readout layer and let it to compute outputs (predictions)
-
-
 ### Hidden neuron and its Activation function
 In general, neuron is a small computing unit that processes the input signal (stimulation) and produces an output signal. The way neuron processes the input signal to output signal defines its so-called Activation function. The neuron can be simply understood as the envelope of its Activation function, where the neuron provides the necessary interface and the Activation function performs the core calculations. Activation functions (and therefore also neurons) are distinguished into two types: Analog and Spiking.
 For a better insight into the activation functions, look at the [wiki pages](https://en.wikipedia.org/wiki/Activation_function).
@@ -74,6 +52,28 @@ Input neuron has associated no activation function and is very simple. Its purpo
 ### Readout layer
 The readout layer task is to map predictors from the reservoir to the values of one or more network output fields.
 The so-called supervised training is used and each output field is trained separately. The most commonly used technique is [linear regression](https://en.wikipedia.org/wiki/Linear_regression) where weights (linear coefficients) are searched that best directly map the predictors to the corresponding desired output field values.
+
+### Summary
+* The reservoir is simply the data preprocessor
+* The reservoir typically contains hundreds (and sometimes thousands) of recurrently connected neurons
+* The influence of historical input data on the current states of hidden neurons is weakening in time. The memory capacity of the reservoir depends on several aspects, such as the number of hidden neurons, the type and setting of hidden neurons, the density of the interconnection and the type of used synapses
+* The weights of the synapses play an important role. It is necessary to ensure that the input signal will pass through the reservoir and pass through it without the neurons being oversaturated.
+* The rich reservoir dynamics allows to train readout layer to map the same predictors to the different outputs (predictions) at the same time
+* Different uses require different reservoir handling. There is a big difference between the continuous predictions of time series and classifications. For the time series, it is necessary to ensure that the states of the neurons are not affected by the initial state of the reservoir. This is solved by the fact that the first N reservoir states are not sent as the predictors to the readout layer (aka Reservoir boot phase). It is also necessary to keep the current neuron states for the next prediction when new input data (T + 1 time) is available.
+In the case of a classifier, it is different. Here is an input pattern (sequence) that represents time-dependent data and a decision is expected. In this case, it is the mistake to keep states of the reservoir neurons from the previous pattern/decisions. The reservoir starts for each pattern from the beginning. The entire pattern is processed by the reservoir and only the final state of the neurons is sent as the predictors to be processed on readout layer
+
+**Simplified training scenario:**
+1. Collect all known input and desired output data
+1. Normalize and standardize the data
+1. Through reservoir, transform the collection of input data into a collection of predictors
+1. Train readout layer to be able to map the predictors to the desired outputs
+
+**The use of a trained network:**
+1. Get next known input data
+1. Normalize and standardize the data by the same way as during the training
+1. Through reservoir, transform the input data into the predictors
+1. Push predictors into the readout layer and let it to compute outputs (predictions)
+
 
 
 
