@@ -44,7 +44,7 @@ Note that the membrane potential (blue line) is not an output signal. The output
 Input neuron has associated no activation function and is very simple. Its purpose is only to mediate external input and facilitate its delivery into the reservoir's hidden neurons through synapses.
 
 ### Synapse
-Synapse is simply the interconnection of two neurons, ensuring unidirectional signal transmission from source nouron to target neuron. Each synapse transmits the signal weighted. If the signal is weighted by a constant weight, we are talking about a static synapse. If the weight changes over the time, we are talking about a dynamic synapse. Synapse can also delay the signal (usually the signal delay is proportional to the length of the synapse).
+Synapse is simply the interconnection of two neurons, ensuring unidirectional signal transmission from source nouron to target neuron. Each synapse transmits the signal weighted. If the signal is weighted by a constant weight, we are talking about a static synapse. If the weight changes over the time, we are talking about a dynamic synapse. Synapse can also delay the signal, usually proportionally to the length of the synapse.
 
 
 ### Readout layer
