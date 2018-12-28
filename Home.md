@@ -79,4 +79,4 @@ The so-called supervised training is used and each output field is trained separ
 
 
 
-**_[\-\-\> Next page](https://github.com/okozelsk/NET/wiki/1.-Implementation-principles)_**
+**_[\-\-\> Next page](https://github.com/okozelsk/NET/wiki/1.-RCNet-Introduction)_**
