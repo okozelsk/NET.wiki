@@ -53,7 +53,7 @@ The so-called supervised training is used and each output field is trained separ
 
 ### Summary notes
 * Reservoir is simply the data preprocessor and typically contains hundreds (and sometimes thousands) of recurrently synaptically connected hidden neurons.
-* The influence of historical input data on the current states of hidden neurons is weakening in time. The memory capacity of the reservoir depends on several aspects, such as the number of hidden neurons, the type and settings of hidden neurons, the density of the interconnection and the type of used synapses
+* The influence of historical input data on the current states of hidden neurons is weakening in time. The memory capacity of the reservoir depends on several aspects, such as the number of hidden neurons, the type and settings of hidden neurons, the density of the interconnection and the behavior of used synapses (signal delay)
 * Synapses play an important role. It is necessary to ensure that the input signal will pass through the reservoir without the neurons being oversaturated.
 * The rich reservoir dynamics allows to train readout layer to map the same predictors to the different outputs (predictions) at the same time. The most commonly used training method is linear regression
 
