@@ -48,8 +48,8 @@ Synapse is simply the interconnection of two neurons, ensuring unidirectional si
 
 
 ### Readout layer
-Readout layer maps predictors from the reservoir to the values of one or more output fields.
-The so-called supervised training is used and each output field is trained separately. The most commonly used technique is [linear regression](https://en.wikipedia.org/wiki/Linear_regression) where weights (linear coefficients) are searched that best directly map the predictors to the corresponding desired output field values.
+Readout layer maps predictors (neurons' states) from the reservoir to the values of one or more output fields.
+The so-called supervised training is used and each output field is trained separately. The most commonly used technique is [linear regression](https://en.wikipedia.org/wiki/Linear_regression) where linear coefficients are searched that best directly map the predictors to the corresponding desired output field values.
 
 ### Summary notes
 * Reservoir is simply the data preprocessor and typically contains hundreds (and sometimes thousands) of recurrently synaptically connected hidden neurons.
