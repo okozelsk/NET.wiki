@@ -51,28 +51,24 @@ Note that the membrane potential (blue line) is not an output signal. The output
 Input neuron has associated no activation function and is very simple. Its purpose is only to mediate external input and facilitate its delivery into the reservoir's hidden neurons through synapses.
 
 ### Synapse
-Synapse is simply the interconnection of two neurons, ensuring unidirectional signal transmission from source nouron to target neuron. Each synapse transmits the signal weighted. If the signal is always weighted by a constant weight, we are talking about a static synapse. If original weight changes over the time, we are talking about a dynamic synapse. Synapse can also delay the signal, usually proportionally to the length of the synapse.
-
+Synapse interconnects two neurons, ensuring unidirectional transmission of weighted signal from source neuron to target neuron. If the signal is always weighted by a constant weight, we are talking about a static synapse. If the weight changes over the time depending on dynamics of connected neurons, we are talking about a dynamic synapse. Synapse can also delay the signal, usually proportionally to the length of the synapse.
 
 ### Readout layer
-Readout layer maps predictors (neurons' states) from the reservoir to the values of one or more output fields.
-The so-called supervised training is used and each output field is trained separately. The most commonly used technique is [linear regression](https://en.wikipedia.org/wiki/Linear_regression) where linear coefficients are searched that best directly map the predictors to the corresponding desired output field values.
+Readout layer provides computation of one or more outputs (results) according to given predictors. Before the usage, each output has to be trained using one of the so-called supervised training method. The most commonly used technique is [linear regression](https://en.wikipedia.org/wiki/Linear_regression) where linear coefficients are searched that best directly map the predictors to the corresponding desired output values.
 
 ### Summary notes
 * Reservoir is simply the data preprocessor and typically contains hundreds (and sometimes thousands) of recurrently synaptically connected hidden neurons.
-* The influence of historical input data on the current states of hidden neurons is weakening in time. The memory capacity of the reservoir depends on several aspects, such as the number of hidden neurons, the type and settings of hidden neurons, the density of the interconnection and the behavior of used synapses (signal delay)
-* Synapses play an important role. It is necessary to ensure that the input signal will pass through the reservoir without the neurons being oversaturated.
+* The influence of historical input data on the current states of hidden neurons is weakening in time. The memory capacity of the reservoir depends on several aspects, such as the number of hidden neurons, the type and settings of hidden neurons, the density of the interconnection and the synaptic signal delays.
+* It is necessary to ensure that the signal will pass through the reservoir without the neurons being oversaturated.
 * The rich reservoir dynamics allows to train readout layer to map the same predictors to the different outputs (predictions) at the same time. The most commonly used training method is linear regression
 
 **Simplified training scenario:**
-1. Collect all known input and desired output data
-1. Normalize and standardize the data
+1. Collect all known input and desired corresponding output data
 1. Through reservoir, transform the collection of input data into a collection of predictors
-1. Train readout layer to be able to map the predictors to the desired output data
+1. Train readout layer to be able to compute desired output data from the predictors
 
 **The use of a trained network:**
 1. Get next known input data
-1. Normalize and standardize the data by the same way as during the training
 1. Through reservoir, transform the input data into the predictors
 1. Push predictors into the readout layer and let it to compute output data
 
