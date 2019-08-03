@@ -24,7 +24,7 @@ Reservoir computing makes it possible to use the benefits of the recurrent netwo
 
 ### Figure explanation
 * The input data is continuously pushed into the reservoir through special input neurons (yellow balls). Input neuron is very simple interface which only mediates external input for synapses (yellow arrows) delivering input to the reservoir's hidden neurons.
-* Recurrently connected hidden neurons (blue balls interconnected by blue arrows) do the nonlinear transformation and provide reservoir dynamics. Input signal of each hidden neuron consists of summed weighted output signals from connected hidden neurons and input neurons. This can be a little confusing. Everyone probably thinks of the order in which the hidden neurons count their input signal? The answer is simple: It does not matter. The signal that provides hidden neuron to other neurons at the time T corresponds to the neuron's state after the last completed recomputation of the entire reservoir (T - 1).
+* Recurrently connected hidden neurons (blue balls interconnected by blue arrows) do the nonlinear transformation and provide reservoir dynamics. Input signal of each hidden neuron consists of summed weighted signals from input neurons and connected hidden neurons. Signal provided by hidden neuron to other hidden neurons at the time T corresponds to the neuron's state after the last completed recomputation of the entire reservoir, so at the time (T - 1).
 * At each time point, after the reservoir recomputation, the historical and current input data are described by the current state of the reservoir neurons. The states of reservoir neurons are so-called predictors.
 * Predictors are periodically collected (mostly after each computation cycle) and sent to the readout layer
 
