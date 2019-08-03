@@ -17,19 +17,19 @@ Examples:
 * What is the probability that the driver of the second car will turn into my lane at the next moment?
 * etc.
 
-Reservoir computing makes it possible to use the benefits of the recurrent network very efficiently. Efficiency lies in the fact that the synapses and their weights in the recurrent network (called reservoir) are randomly chosen at the beginning and remain fixed (in contrast with traditional training methods for RNNs). Only the Readout layer is trained, most often very simply, by the linear regression.
+Reservoir computing makes it possible to use the benefits of the recurrent network very efficiently. Efficiency lies in the fact that the synapses and their basic weights in the recurrent network (called reservoir) are randomly chosen at the beginning and remain fixed (in contrast with traditional training methods for RNNs). Only the Readout layer is trained, most often very simply, by the quick linear regression.
 
 
 ![Reservoir Computing conceptual view](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/ReservoirComputing_BasicSchema.png)
 
 ### Figure explanation
 * The input data is continuously pushed into the reservoir through special input neurons (yellow balls). Input neuron is very simple interface which only mediates external input for synapses (yellow arrows) delivering input to the reservoir's hidden neurons.
-* Recurrently connected hidden neurons (blue balls interconnected by blue arrows) do the nonlinear transformation and provide reservoir dynamics. Input signal of each hidden neuron consists of summed weighted signals from input neurons and connected hidden neurons. Signal provided by hidden neuron to other hidden neurons at the time T corresponds to the neuron's state after the last completed recomputation of the entire reservoir, so at the time (T - 1).
-* At each time point, after the reservoir recomputation, the historical and current input data are described by the current state of the reservoir neurons. The states of reservoir neurons are so-called predictors.
-* Predictors are periodically collected (mostly after each computation cycle) and sent to the readout layer
+* Recurrently connected hidden neurons (blue balls interconnected by blue arrows) do the nonlinear transformation and provide reservoir dynamics. Input signal of each hidden neuron consists of summed weighted signals from input neurons and connected hidden neurons. Signal provided by hidden neuron to other hidden neurons at the time T corresponds to the neuron's state after the last completed recomputation (T - 1) of the entire reservoir.
+* After each recomputation cycle, the historical and current input data are described by the current state of the reservoir neurons. The states of reservoir neurons are so-called predictors.
+* Predictors are periodically collected (mostly after each computation cycle) and sent to the readout layer to compute desired output 
 
 ### Hidden neuron and its Activation function
-In general, neuron is a small computing unit that processes the input signal (stimulation) and produces an output signal. The way neuron processes the input signal to output signal defines its so-called Activation function. The neuron can be simply understood as the envelope of its Activation function, where the neuron provides the necessary interface and the Activation function performs the core calculations. Activation functions (and therefore also neurons) are distinguished into two types: Analog and Spiking.
+In general, neuron is a small computing unit that processes the input signal (stimulation) and produces an output signal. The way neuron processes the input signal to output signal defines its so-called Activation function. Neuron can be simply understood as the envelope of its Activation function, where the neuron provides necessary interface and the Activation function performs the core calculations. Activation functions (and therefore also neurons) are distinguished into two types: Analog and Spiking.
 For a better insight into the activation functions, look at the [wiki pages](https://en.wikipedia.org/wiki/Activation_function).
 
 #### Analog activation function
