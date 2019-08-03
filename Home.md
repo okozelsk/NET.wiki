@@ -17,16 +17,16 @@ Examples:
 * What is the probability that the driver of the second car will turn into my lane at the next moment?
 * etc.
 
-Reservoir computing makes it possible to use the benefits of the recurrent network very efficiently. Efficiency lies in the fact that the synapses and their basic weights in the recurrent network (called reservoir) are randomly chosen at the beginning and remain fixed (in contrast with traditional training methods for RNNs). Only the Readout layer is trained, most often very simply, by the quick linear regression.
+Reservoir computing makes it possible to use the benefits of the recurrent network very efficiently. Efficiency lies in the fact that the weights of synapses within the recurrent network (called reservoir) are randomly chosen at the beginning and in contrast with traditional training methods for RNNs, there is no need of any further expensive learning session to find appropriate weights solving given problem. Only the Readout layer is trained, most often very simply, by the quick linear regression.
 
 
 ![Reservoir Computing conceptual view](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/ReservoirComputing_BasicSchema.png)
 
 ### Figure explanation
-* The input data is continuously pushed into the reservoir through special input neurons (yellow balls). Input neuron is very simple interface which only mediates external input for synapses (yellow arrows) delivering input to the reservoir's hidden neurons.
-* Recurrently connected hidden neurons (blue balls interconnected by blue arrows) do the nonlinear transformation and provide reservoir dynamics. Input signal of each hidden neuron consists of summed weighted signals from input neurons and connected hidden neurons. Signal provided by hidden neuron to other hidden neurons at the time T corresponds to the neuron's state after the last completed recomputation (T - 1) of the entire reservoir.
-* After each recomputation cycle, the historical and current input data are described by the current state of the reservoir neurons. The states of reservoir neurons are so-called predictors.
-* Predictors are periodically collected (mostly after each computation cycle) and sent to the readout layer to compute desired output 
+* The input data is continuously pushed into the reservoir through special input neurons (yellow balls). Input neuron is very simple, it only mediates external input for input synapses (yellow arrows) delivering input to the reservoir's hidden neurons (blue balls interconnected by blue arrows). Each pushed input data starts recomputation cycle of the reservoir.
+  * During the recomputation cycle is computed new state of all hidden neurons. Each hidden neuron gets and processes input stimulation using its activation function. Input stimulation of the hidden neuron consists of summed weighted outputs (signals) from connected input neurons and also hidden neurons. Recurrently connected hidden neurons do the nonlinear transformation and provide reservoir's dynamics.
+  * After each recomputation cycle, the historical and current input data are described by the current state of the reservoir neurons.
+* States of reservoir's neurons are so-called predictors. Predictors are periodically collected (mostly after each recomputation cycle) and sent to the readout layer to compute desired output.
 
 ### Hidden neuron and its Activation function
 In general, neuron is a small computing unit that processes the input signal (stimulation) and produces an output signal. The way neuron processes the input signal to output signal defines its so-called Activation function. Neuron can be simply understood as the envelope of its Activation function, where the neuron provides necessary interface and the Activation function performs the core calculations. Activation functions (and therefore also neurons) are distinguished into two types: Analog and Spiking.
@@ -51,7 +51,7 @@ Note that the membrane potential (blue line) is not an output signal. The output
 Input neuron has associated no activation function and is very simple. Its purpose is only to mediate external input and facilitate its delivery into the reservoir's hidden neurons through synapses.
 
 ### Synapse
-Synapse is simply the interconnection of two neurons, ensuring unidirectional signal transmission from source nouron to target neuron. Each synapse transmits the signal weighted. If the signal is weighted by a constant weight, we are talking about a static synapse. If the weight changes over the time, we are talking about a dynamic synapse. Synapse can also delay the signal, usually proportionally to the length of the synapse.
+Synapse is simply the interconnection of two neurons, ensuring unidirectional signal transmission from source nouron to target neuron. Each synapse transmits the signal weighted. If the signal is always weighted by a constant weight, we are talking about a static synapse. If original weight changes over the time, we are talking about a dynamic synapse. Synapse can also delay the signal, usually proportionally to the length of the synapse.
 
 
 ### Readout layer
