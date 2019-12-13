@@ -4,15 +4,15 @@ Two main reservoir computing methods are called Echo State Network (ESN) and Liq
 RCNet supports both of these methods. However, since ESN and LSM are based on very similar principles, RCNet brings the option to combine them at the same time. This approach, as I believe, opens up new interesting possibilities. This general implementation is called "**State Machine**" in the context of RCNet.
 
 ## Reservoir Computing conceptual view
-I have no ambition to describe here the principles of the reservoir computing paradigm theoretically, there are many available documents on the Internet that explain the issue in detail. Primary aim of these pages is to describe the use of the RCNet library and I want to keep things as simple as possible. Still, I will allow a very brief introduction to the reservoir computing concept to facilitate understanding of RCNet library functionality and how it works behind.
+I have no ambition to describe here the principles of the reservoir computing paradigm theoretically, there are many available papers on the Internet explaining the issue in the detail. Primary aim of these pages is to describe the use of the RCNet library keeping things as simple as possible. Still, I will allow a very brief introduction to the reservoir computing concept to facilitate understanding of RCNet library functionality and how it works behind.
 
 Recurrent neural networks (RNNs) are very well suited for processing time-dependent data such as
-* Forecasting the development of time series
-* Classification (pattern recognition, etc.)
+* Forecasting the next evolution of a time series
+* Classification based on time series data
 
 Examples:
-* Forecast the future development of a share price
-* Based on EEG readout, recognize the coming epileptic seizure
+* Based of the historical share prices (and other events), forecast the next price
+* Based on EEG data, recognize the coming epileptic seizure
 * Recognize the speaker's emotion by voice intonation
 * What is the probability that the driver of the second car will turn into my lane at the next moment?
 * etc.
@@ -23,8 +23,8 @@ Reservoir computing makes it possible to use the benefits of the recurrent netwo
 ![Reservoir Computing conceptual view](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/ReservoirComputing_BasicSchema.png)
 
 ### Figure explanation
-* The input data is continuously pushed into the reservoir through special input neurons (yellow balls). Input neuron is very simple, it only mediates external input for input synapses (yellow arrows) delivering input to the reservoir's hidden neurons (blue balls interconnected by blue arrows). Each pushed input data starts recomputation cycle of the reservoir.
-  * During the recomputation cycle is computed new state of all hidden neurons. Each hidden neuron gets and processes input stimulation using its activation function. Input stimulation of the hidden neuron consists of summed weighted outputs (signals) from connected input neurons and also hidden neurons. Recurrently connected hidden neurons do the nonlinear transformation and provide reservoir's dynamics.
+* The input data is continuously pushed into the reservoir through input neurons (yellow balls). Input neuron is very simple, it only mediates external input for input synapses (yellow arrows) delivering input to the reservoir's hidden neurons (blue balls interconnected by blue arrows). Each pushed input data starts recomputation cycle of the reservoir.
+  * During the recomputation cycle is computed new state of all hidden neurons. Each hidden neuron gets and processes input stimulation using its activation function. Input stimulation of the hidden neuron consists of summed weighted outputs (signals) from connected input neurons and hidden neurons. Recurrently connected hidden neurons do the nonlinear transformation and provide reservoir's dynamics.
   * After each recomputation cycle, the historical and current input data are described by the current state of the reservoir neurons.
 * States of reservoir's neurons are so-called predictors. Predictors are periodically collected (mostly after each recomputation cycle) and sent to the readout layer to compute desired output.
 
@@ -58,8 +58,7 @@ Readout layer provides computation of one or more outputs (results) according to
 
 ### Summary notes
 * Reservoir is simply the data preprocessor and typically contains hundreds (and sometimes thousands) of recurrently synaptically connected hidden neurons.
-* The influence of historical input data on the current states of hidden neurons is weakening in time. The memory capacity of the reservoir depends on several aspects, such as the number of hidden neurons, the type and settings of hidden neurons, the density of the interconnection and the synaptic signal delays.
-* It is necessary to ensure that the signal will pass through the reservoir without the neurons being oversaturated.
+* The influence of historical input data on the current states of hidden neurons is weakening in time. The memory capacity of the reservoir depends on several aspects, such as the number of hidden neurons, the type and settings of hidden neurons, the density of the interconnection, synaptic signal delays, ...
 * The rich reservoir dynamics allows to train readout layer to map the same predictors to the different outputs (predictions) at the same time. The most commonly used training method is linear regression
 
 **Simplified training scenario:**
