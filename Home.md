@@ -3,6 +3,15 @@ The aim of the RCNet is to make the [reservoir computing](https://en.wikipedia.o
 Two main reservoir computing methods are called Echo State Network (ESN) and Liquid State Machine (LSM).
 RCNet supports both of these methods. However, since ESN and LSM are based on very similar principles, RCNet brings the option to combine them at the same time. This approach, as I believe, opens up new interesting possibilities. This general implementation is called "**State Machine**" in the context of RCNet.
 
+This project honors the following:
+* **Independence**. RCNet has and will have all the functionality implemented internally
+* **Simplicity**. Inheritance, polymorphism and interfaces are used only where it is really needed. The simplicity of the code is preferred
+* **Source code standards**. The [standard naming convention](http://www.dofactory.com/reference/csharp-coding-standards) is used (the only exception is that the fields have an underscore prefix). Source code is fully commented for easy understanding
+* **Component design**. Wherever it is reasonable, the solution is decomposed into generic, reusable components
+* **Xml parameterization**. Each component that is a part of the _StateMachine_ parameterization implements its own corresponding settings class providing initialization parameters. Component must implement public constructor requiring instance of the settings class as a parameter. Settings class has to have defined corresponding initialization xml element type in RCNetTypes.xsd used to validate instance of xml element passed to the constructor
+* **Serializability**. All state components that are required for _StateMachine_ operation are serializable
+* **Parallel processing**. Where appropriate, parallel processing is implemented to achieve better performance 
+
 ## Reservoir Computing conceptual view
 Recurrent neural networks (RNNs) are very well suited for processing time-dependent data such as
 * Forecasting the next evolution of a time series
