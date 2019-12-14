@@ -4,26 +4,24 @@ Two main reservoir computing methods are called Echo State Network (ESN) and Liq
 RCNet supports both of these methods. However, since ESN and LSM are based on very similar principles, RCNet brings the option to combine them at the same time. This approach, as I believe, opens up new interesting possibilities. This general implementation is called "**State Machine**" in the context of RCNet.
 
 This project honors the following:
-* **Independence**. RCNet has and will have all the functionality implemented internally
+* **Independence**. RCNet should have all the functionality implemented internally
 * **Simplicity**. Inheritance, polymorphism and interfaces are used only where it is really needed. The simplicity of the code is preferred
-* **Source code standards**. The [standard naming convention](http://www.dofactory.com/reference/csharp-coding-standards) is used (the only exception is that the fields have an underscore prefix). Source code is fully commented for easy understanding
-* **Component design**. Wherever it is reasonable, the solution is decomposed into generic, reusable components
-* **Xml parameterization**. Each component that is a part of the _StateMachine_ parameterization implements its own corresponding settings class providing initialization parameters. Component must implement public constructor requiring instance of the settings class as a parameter. Settings class has to have defined corresponding initialization xml element type in RCNetTypes.xsd used to validate instance of xml element passed to the constructor
-* **Serializability**. All state components that are required for _StateMachine_ operation are serializable
-* **Parallel processing**. Where appropriate, parallel processing is implemented to achieve better performance 
+* **Source code standards**. The [standard naming convention](http://www.dofactory.com/reference/csharp-coding-standards) is used (the only exception is that the fields have an underscore prefix). Source code should be fully commented for easy understanding
+* **Component design**. Wherever it is reasonable, the solution should be decomposed into generic and reusable components
+* **Xml parameterization**. Each configurable component that is a part of the _StateMachine_ implements its own corresponding settings class providing initialization parameters and constructor requiring instance of that settings class. Settings class has to have defined initialization xml element type in RCNetTypes.xsd used to validate instance of xml element passed to its constructor
+* **Serializability**. All components that are required for _StateMachine_ operation must be serializable
+* **Parallel processing**. Where appropriate, parallel processing should be implemented to achieve better performance 
 
 ## Reservoir Computing conceptual view
-Recurrent neural networks (RNNs) are very well suited for processing time-dependent data such as
-* Forecasting the next evolution of a time series
-* Classification based on time series data
-Time series can be multivariate. 
-
-Examples:
-* Based on historical share's prices, forecast its next price
-* Based on EEG data, recognize coming epileptic seizure
-* Based on voice data, recognize speaker's emotion
-* Based on real time micro-movements of the car in the parallel lane, what is the probability that the driver of that car will turn into my lane at the next 3 seconds?
-* etc.
+Recurrent neural networks (RNNs) are very well suited for time-dependent data processing such as
+* **Time series forecasting** (univariate, multivariate)
+  * Based on historical curve, forecast its next evolution
+  * Based on real time micro-movements of the car in the parallel lane, what is the probability that a driver will turn this car into my lane in the next 3 seconds?
+  * ...
+* **Time series classification** (univariate, multivariate)
+  * Based on EEG data, recognize coming epileptic seizure
+  * Based on voice data, recognize speaker's emotion
+  * ...
 
 Reservoir computing makes it possible to use the benefits of the recurrent network very efficiently. Efficiency lies in the fact that the weights of synapses within the recurrent network (called reservoir) are randomly chosen at the beginning and in contrast with traditional training methods for RNNs, there is no need of any further expensive learning session to find appropriate weights solving given problem. Only the Readout layer is trained, most often very simply, by the quick linear regression.
 
