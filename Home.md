@@ -9,12 +9,13 @@ I have no ambition to describe here the principles of the reservoir computing pa
 Recurrent neural networks (RNNs) are very well suited for processing time-dependent data such as
 * Forecasting the next evolution of a time series
 * Classification based on time series data
+Time series can be multivariate. 
 
 Examples:
-* Based on historical share's prices (and other events), forecast its next price
+* Based on historical share's prices, forecast its next price
 * Based on EEG data, recognize coming epileptic seizure
-* Recognize speaker's emotion by given voice intonation
-* What is the probability that the driver of the second car will turn into my lane at the next moment?
+* Based on voice data, recognize speaker's emotion
+* Based on real time micro-movements of the car in the next lane, what is the probability that the driver of the second car will turn into my lane at the next 3 seconds?
 * etc.
 
 Reservoir computing makes it possible to use the benefits of the recurrent network very efficiently. Efficiency lies in the fact that the weights of synapses within the recurrent network (called reservoir) are randomly chosen at the beginning and in contrast with traditional training methods for RNNs, there is no need of any further expensive learning session to find appropriate weights solving given problem. Only the Readout layer is trained, most often very simply, by the quick linear regression.
