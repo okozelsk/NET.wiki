@@ -67,15 +67,15 @@ Readout layer provides computation of one or more outputs (results) according to
 * The influence of historical input data on the current states of hidden neurons is weakening in time. The memory capacity of the reservoir depends on several aspects, such as the number of hidden neurons, the type and settings of hidden neurons, the density of the interconnection, synaptic signal delays, ...
 * The rich reservoir dynamics allows to train readout layer to map the same predictors to the different outputs (predictions) at the same time. The most commonly used training method is linear regression
 
-**Simplified training scenario:**
+**Simplified training scenario**
 1. Collect all known input and desired corresponding output data
 1. Through reservoir, transform the collection of input data into a collection of predictors
 1. Train readout layer to be able to compute desired output data from the predictors
 
-**Simplified use scenario of the trained network:**
+**Simplified use scenario**
 1. Get next known input data
-1. Through reservoir, transform the input data into the predictors
-1. Push predictors into the readout layer and let it to compute output data
+1. Through reservoir, transform input data into the predictors
+1. Push predictors into the trained readout layer and let it to compute output data
 
 
 
