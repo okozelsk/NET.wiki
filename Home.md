@@ -4,8 +4,6 @@ Two main reservoir computing methods are called Echo State Network (ESN) and Liq
 RCNet supports both of these methods. However, since ESN and LSM are based on very similar principles, RCNet brings the option to combine them at the same time. This approach, as I believe, opens up new interesting possibilities. This general implementation is called "**State Machine**" in the context of RCNet.
 
 ## Reservoir Computing conceptual view
-There are many available papers on the Internet explaining the issue in the detail. Primary aim of these pages is to describe the use of the RCNet library keeping things as simple as possible. Still, I will allow a very brief introduction to the reservoir computing concept to facilitate understanding of RCNet library functionality and how it works behind.
-
 Recurrent neural networks (RNNs) are very well suited for processing time-dependent data such as
 * Forecasting the next evolution of a time series
 * Classification based on time series data
