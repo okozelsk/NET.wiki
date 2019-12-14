@@ -27,17 +27,23 @@ Reservoir computing makes it possible to use the benefits of the recurrent netwo
   * After each recomputation cycle, the historical and current input data are described by the current state of the reservoir neurons.
 * States of reservoir's neurons are so-called predictors. Predictors are periodically collected (mostly after each recomputation cycle) and sent to the readout layer to compute desired output.
 
-### Hidden neuron and its Activation function
+#### Input neuron
+Input neuron has associated no activation function and is very simple. Its purpose is only to mediate external input and facilitate its delivery into the reservoir's hidden neurons through synapses.
+
+#### Synapse
+Synapse interconnects two neurons, ensuring unidirectional transmission of weighted signal from source neuron to target neuron. If the signal is always weighted by a constant weight, we are talking about a static synapse. If the weight changes over the time depending on dynamics of connected neurons, we are talking about a dynamic synapse. Synapse can also delay the signal, usually proportionally to the length of the synapse.
+
+#### Hidden neuron and its Activation function
 In general, neuron is a small computing unit that processes the input signal (stimulation) and produces an output signal. The way neuron processes the input signal to output signal defines its so-called Activation function. Neuron can be simply understood as the envelope of its Activation function, where the neuron provides necessary interface and the Activation function performs the core calculations. Activation functions (and therefore also neurons) are distinguished into two types: Analog and Spiking.
 For a better insight into the activation functions, look at the [wiki pages](https://en.wikipedia.org/wiki/Activation_function).
 
-#### Analog activation function
+##### Analog activation function
 Analog activation function has no similarity to behavior of the biological neuron. It is always stateless, which means that the output value (signal) does not depend on the previous inputs but only on current input at the time T and particular transformation equation (usually non-linear).<br/>
 A typical example of the analog activation function is _TanH_ (hyperbolic tangent), which non-linearly transforms the input value to the output in the range (-1, 1).
 
 ![TanH image](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/TanH.jpg)
 
-#### Spiking activation function
+##### Spiking activation function
 Spiking activation function attempts to simulate the behavior of a biological neuron that accumulates (integrates) input stimulation on its membrane potential and when the critical threshold is exceeded, fires a short pulse (spike), resets membrane and the cycle starts from the beginning. In other words, the function implements one of the so-called Integrate and Fire neuron models. For a better insight into the biological neuron models, look at the [wiki pages](https://en.wikipedia.org/wiki/Biological_neuron_model).<br/>
 It is obvious that spiking activation function is time-dependent and must remember its previous state.
 The following figure illustrates the progress of membrane potential under constant stimulation. The figure is from the great online book [Neuronal Dynamics](http://neuronaldynamics.epfl.ch/online/index.html) and shows the behavior of the "Adaptive Exponential Integrate and Fire" model (class _AdExpIF_ in RCNet).
@@ -46,13 +52,7 @@ The following figure illustrates the progress of membrane potential under consta
 
 Note that the membrane potential (blue line) is not an output signal. The output signal consists of nine short constant pulses (spikes) at time points where membrane potential exceeds the firing threshold -40 mV. So the output is a zero signal and only at firing times the signal has a value of 1.
 
-### Input neuron
-Input neuron has associated no activation function and is very simple. Its purpose is only to mediate external input and facilitate its delivery into the reservoir's hidden neurons through synapses.
-
-### Synapse
-Synapse interconnects two neurons, ensuring unidirectional transmission of weighted signal from source neuron to target neuron. If the signal is always weighted by a constant weight, we are talking about a static synapse. If the weight changes over the time depending on dynamics of connected neurons, we are talking about a dynamic synapse. Synapse can also delay the signal, usually proportionally to the length of the synapse.
-
-### Readout layer
+#### Readout layer
 Readout layer provides computation of one or more outputs (results) according to given predictors. Before the usage, each output has to be trained using one of the so-called supervised training method. The most commonly used technique is [linear regression](https://en.wikipedia.org/wiki/Linear_regression) where linear coefficients are searched that best directly map the predictors to the corresponding desired output values.
 
 ### Summary notes
@@ -65,7 +65,7 @@ Readout layer provides computation of one or more outputs (results) according to
 1. Through reservoir, transform the collection of input data into a collection of predictors
 1. Train readout layer to be able to compute desired output data from the predictors
 
-**The use of a trained network:**
+**Simplified use scenario of the trained network:**
 1. Get next known input data
 1. Through reservoir, transform the input data into the predictors
 1. Push predictors into the readout layer and let it to compute output data
