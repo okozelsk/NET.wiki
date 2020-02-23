@@ -48,7 +48,7 @@ For a better insight into the activation functions, look at the [wiki pages](htt
 Analog activation function has no similarity to behavior of the biological neuron. It is always stateless, which means that the output value (signal) does not depend on the previous inputs but only on current input at the time T and particular transformation equation (usually non-linear).<br/>
 A typical example of the analog activation function is _TanH_ (hyperbolic tangent), which non-linearly transforms the input value to the output in the range (-1, 1).
 
-![TanH image](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/TanH.jpg)
+![TanH image](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/TanH.png)
 
 ##### Spiking activation function
 Spiking activation function attempts to simulate the behavior of a biological neuron that accumulates (integrates) input stimulation on its membrane potential and when the critical threshold is exceeded, fires a short pulse (spike), resets membrane and the cycle starts from the beginning. In other words, the function implements one of the so-called Integrate and Fire neuron models. For a better insight into the biological neuron models, look at the [wiki pages](https://en.wikipedia.org/wiki/Biological_neuron_model).<br/>
