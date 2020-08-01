@@ -81,4 +81,4 @@ Readout layer provides computation of one or more outputs (results) according to
 
 
 
-**_[\-\-\> Next page](https://github.com/okozelsk/NET/wiki/1.-RCNet-Introduction)_**
+**_[\-\-\> Next page](https://github.com/okozelsk/NET/wiki/1.-State-Machine-Introduction)_**
