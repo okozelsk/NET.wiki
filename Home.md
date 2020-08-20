@@ -78,7 +78,9 @@ Readout layer provides computation of one or more outputs (results) according to
 1. Through reservoir, transform input data into the predictors
 1. Push predictors into the trained readout layer and let it to compute output data
 
-
-
+<br>
+<br>
+<br>
 
 **_[\-\-\> Next page](https://github.com/okozelsk/NET/wiki/1.-State-Machine)_**
+
