@@ -42,8 +42,7 @@ Hidden neuron is a small computing unit that processes the input (stimulation) a
 For a better insight into the activation functions, look at the [wiki pages](https://en.wikipedia.org/wiki/Activation_function).
 
 ##### Analog activation function
-Analog activation function has no similarity to behavior of the biological neuron and is always stateless. It produces the continuous analog output depending only on the current input and particular transformation equation (usually non-linear).<br/>
-A typical example of the analog activation function is _TanH_ (hyperbolic tangent), which non-linearly transforms an input to an output in range (-1, 1).
+Analog activation function has no similarity to behavior of the biological neuron and is always stateless. It produces the continuous analog output depending only on the current input and particular transformation equation (usually non-linear). A typical example of the analog activation function is _TanH_ (hyperbolic tangent), which non-linearly transforms an input to an output in range (-1, 1).
 
 ![TanH image](https://github.com/okozelsk/NET/blob/master/RCNet/Docs/Imgs/TanH.png)
 
@@ -54,7 +53,7 @@ The following figure illustrates the progress of membrane potential under consta
 
 ![Image from Neuronaldynamics-exercises](http://neuronaldynamics-exercises.readthedocs.io/en/latest/_images/AdaptiveExponential_Init_burst.png)
 
-Note that the membrane potential (blue line) is the state but not the output. Spiking activation output is binary. Here has mostly value of 0 and only at time points where membrane potential exceeds the firing threshold -40 mV it has value of 1 (spike).
+Note that the membrane potential (blue line) is the state but not the output. Spiking activation output is binary. Here has mostly value of 0 and only at time points where membrane potential exceeds the firing threshold -40 mV it has value of 1 (fired spike).
 
 #### Reservoir
 * Reservoir is simply the data preprocessor and typically contains hundreds (and sometimes thousands) of randomly connected hidden neurons.
@@ -64,9 +63,7 @@ Note that the membrane potential (blue line) is the state but not the output. Sp
 #### Readout layer
 Readout layer receives the predictors and computes one or more desired outputs. It has to be trained using one of the so-called supervised training method. The most commonly used technique is [linear regression](https://en.wikipedia.org/wiki/Linear_regression) where linear coefficients are searched that best directly map the predictors to the desired output.
 
-<br>
-<br>
-<br>
-
-**_[\-\-\> Next page](https://github.com/okozelsk/NET/wiki/1.-State-Machine)_**
+<br/>
+<br/>
+<br/>
 
