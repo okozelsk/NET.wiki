@@ -1,1 +1,1 @@
-I welcome questions, ideas for improvements, usage experiences, bug alerts, constructive comments, etc.. Use my email address oldrich.kozelsky@email.cz
+Questions, ideas, suggestions for improvement and constructive comments are welcome at my e-mail address oldrich.kozelsky@email.cz
