@@ -1,1 +1,1 @@
-Questions, ideas, suggestions for improvement and constructive comments are welcome at my e-mail address oldrich.kozelsky@email.cz
+Questions, ideas, suggestions for improvement and constructive comments are welcome at my email address oldrich.kozelsky@email.cz or newly you can use github discussions.
