@@ -1,5 +1,5 @@
 # Reservoir Computing for .NET (RCNet)
-RCNet is a .net machine learning library providing the [reservoir computing](https://en.wikipedia.org/wiki/Reservoir_computing) methods freely available for .net developers.
+RCNet is a free .net machine learning library providing the [Reservoir Computing](https://en.wikipedia.org/wiki/Reservoir_computing) methods.
 <br>
 Two main reservoir computing methods are called Echo State Network (ESN) and Liquid State Machine (LSM).
 RCNet supports both of these methods. However, since ESN and LSM are based on very similar principles, RCNet brings the option to combine them at the same time which could open up new interesting possibilities. This general implementation is called "**State Machine**" in the context of RCNet.
